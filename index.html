@@ -56,6 +56,9 @@
       transition: background 0.18s, transform 0.15s;
       border: none;
       cursor: pointer;
+      display: inline-block;
+      text-decoration: none;
+      white-space: nowrap;
     }
 
     .btn-primary:hover {
@@ -73,6 +76,9 @@
       font-size: 0.9rem;
       transition: background 0.18s, color 0.18s, transform 0.15s;
       cursor: pointer;
+      display: inline-block;
+      text-decoration: none;
+      white-space: nowrap;
     }
 
     .btn-outline:hover {
@@ -104,21 +110,132 @@
       background: #f0fdf4;
     }
 
-    .radio-item input[type="radio"] {
-      accent-color: #16a34a;
-    }
-
-    .radio-item label {
-      cursor: pointer;
-      transition: color 0.15s;
-    }
-
-    .radio-item:hover label {
-      color: #16a34a;
-    }
-
     .divider {
       border-color: #d1fae5;
+    }
+
+    /* ===== PRICE FILTER STYLES ===== */
+    .filter-section {
+      background: #fff;
+      border-radius: 14px;
+      border: 1.5px solid #d1fae5;
+      padding: 18px 16px;
+      margin-bottom: 20px;
+    }
+
+    .filter-title {
+      font-weight: 700;
+      color: #166534;
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .price-radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .price-radio-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1.5px solid transparent;
+      transition: all 0.18s;
+    }
+
+    .price-radio-item:hover {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+    }
+
+    .price-radio-item.selected {
+      background: #f0fdf4;
+      border-color: #16a34a;
+    }
+
+    .price-radio-item input[type="radio"] {
+      accent-color: #16a34a;
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .price-radio-item label {
+      font-size: 0.85rem;
+      color: #374151;
+      cursor: pointer;
+      font-weight: 500;
+      flex: 1;
+    }
+
+    .price-radio-item.selected label {
+      color: #166534;
+      font-weight: 600;
+    }
+
+    .price-count-badge {
+      background: #dcfce7;
+      color: #166534;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    /* Active: override badge bg */
+    .price-radio-item.selected .price-count-badge {
+      background: #16a34a;
+      color: #fff;
+    }
+
+    /* Result count */
+    .result-count {
+      font-size: 0.82rem;
+      color: #6b7280;
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    .result-count span {
+      color: #16a34a;
+      font-weight: 700;
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #9ca3af;
+      display: none;
+    }
+
+    .empty-state svg {
+      margin: 0 auto 14px;
+      opacity: 0.4;
+    }
+
+    /* Card fade animation */
+    .card {
+      animation: fadeInUp 0.3s ease both;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     /* Skeleton shimmer for placeholder images */
@@ -129,28 +246,13 @@
     }
 
     @keyframes shimmer {
-      0% {
-        background-position: 200% 0;
-      }
-
-      100% {
-        background-position: -200% 0;
-      }
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
     }
 
-    /* Scrollbar */
-    ::-webkit-scrollbar {
-      width: 6px;
-    }
-
-    ::-webkit-scrollbar-track {
-      background: #f0fdf4;
-    }
-
-    ::-webkit-scrollbar-thumb {
-      background: #86efac;
-      border-radius: 3px;
-    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #f0fdf4; }
+    ::-webkit-scrollbar-thumb { background: #86efac; border-radius: 3px; }
   </style>
 </head>
 
@@ -167,266 +269,194 @@
   <div class="max-w-7xl mx-auto px-4 py-10 flex flex-col md:flex-row gap-8">
 
     <!-- SIDEBAR -->
-    <aside class="w-full md:w-56 shrink-0">
-      <div class="flex items-center gap-2 mb-4">
-        <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-        <span class="font-bold text-gray-800 text-base">Giá chỉ từ</span>
+    <aside class="w-full md:w-64 shrink-0">
+
+      <!-- Price Filter Block -->
+      <div class="filter-section">
+        <div class="filter-title">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+          </svg>
+          Lọc theo giá
+        </div>
+        <div class="price-radio-group" id="priceFilterGroup">
+          <div class="price-radio-item selected" data-range="all" onclick="selectFilter(this, 'all')">
+            <input type="radio" name="price" value="all" id="r-all" checked />
+            <label for="r-all">Tất cả</label>
+            <span class="price-count-badge" id="badge-all">11</span>
+          </div>
+          <div class="price-radio-item" data-range="0-1000000" onclick="selectFilter(this, '0-1000000')">
+            <input type="radio" name="price" value="0-1000000" id="r-under1" />
+            <label for="r-under1">Dưới 1 triệu</label>
+            <span class="price-count-badge" id="badge-0-1000000">0</span>
+          </div>
+          <div class="price-radio-item" data-range="1000000-2000000" onclick="selectFilter(this, '1000000-2000000')">
+            <input type="radio" name="price" value="1000000-2000000" id="r-1to2" />
+            <label for="r-1to2">Từ 1 – 2 triệu</label>
+            <span class="price-count-badge" id="badge-1000000-2000000">0</span>
+          </div>
+          <div class="price-radio-item" data-range="2000000-3000000" onclick="selectFilter(this, '2000000-3000000')">
+            <input type="radio" name="price" value="2000000-3000000" id="r-2to3" />
+            <label for="r-2to3">Từ 2 – 3 triệu</label>
+            <span class="price-count-badge" id="badge-2000000-3000000">0</span>
+          </div>
+          <div class="price-radio-item" data-range="3000000-5000000" onclick="selectFilter(this, '3000000-5000000')">
+            <input type="radio" name="price" value="3000000-5000000" id="r-3to5" />
+            <label for="r-3to5">Từ 3 – 5 triệu</label>
+            <span class="price-count-badge" id="badge-3000000-5000000">0</span>
+          </div>
+          <div class="price-radio-item" data-range="5000000-999999999" onclick="selectFilter(this, '5000000-999999999')">
+            <input type="radio" name="price" value="5000000-999999999" id="r-over5" />
+            <label for="r-over5">Trên 5 triệu</label>
+            <span class="price-count-badge" id="badge-5000000-999999999">0</span>
+          </div>
+        </div>
       </div>
-      <div class="flex flex-col gap-2">
-        <label class="radio-item flex items-center gap-2 text-sm text-gray-700">
-          <input type="radio" name="cat" value="all" checked class="mt-0.5" /> Tất cả
-        </label>
-        <label class="radio-item flex items-center gap-2 text-sm text-gray-700">
-          <input type="radio" name="cat" value="fashion" class="mt-0.5" /> Hơn 1 triệu
-        </label>
-        <label class="radio-item flex items-center gap-2 text-sm text-gray-700">
-          <input type="radio" name="cat" value="beauty" class="mt-0.5" /> Từ 1 đến 2 triệu
-        </label>
-        <label class="radio-item flex items-center gap-2 text-sm text-gray-700">
-          <input type="radio" name="cat" value="food" class="mt-0.5" /> Từ 2 đến 3 triệu
-        </label>
-        <label class="radio-item flex items-center gap-2 text-sm text-gray-700">
-          <input type="radio" name="cat" value="home" class="mt-0.5" /> Từ 3 đến 5 triệu
-        </label>
-        <label class="radio-item flex items-center gap-2 text-sm text-gray-700">
-          <input type="radio" name="cat" value="interior" class="mt-0.5" /> Trên 5 triệu
-        </label>
-      </div>
+
     </aside>
 
     <!-- RIGHT SIDE -->
     <div class="flex-1">
       <!-- Sort bar -->
-      <div class="flex items-center justify-end gap-3 mb-6">
-        <span class="text-sm text-gray-500 font-medium">Sắp xếp theo:</span>
-        <button class="sort-btn active" onclick="setSort(this)">Được mua nhiều</button>
-        <button class="sort-btn" onclick="setSort(this)">Mới nhất</button>
+      <div class="flex items-center justify-between gap-3 mb-6 flex-wrap">
+        <div class="result-count" id="resultCount">Hiển thị <span id="countNumber">11</span> mẫu</div>
+        <div class="flex items-center gap-3">
+          <span class="text-sm text-gray-500 font-medium">Sắp xếp theo:</span>
+          <button class="sort-btn active" onclick="setSort(this, 'popular')">Được mua nhiều</button>
+          <button class="sort-btn" onclick="setSort(this, 'newest')">Mới nhất</button>
+        </div>
       </div>
 
       <hr class="divider mb-6" />
 
       <!-- Card grid -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="cardGrid">
-
-        <!-- Card 1 -->
-        <div class="card bg-white rounded-xl shadow-sm border border-green-50 overflow-hidden">
-          <div class="card-img-wrap">
-            <div class="img-placeholder w-full h-48 flex items-center justify-center">
-              <div class="text-center">
-                <img class="img-box" src="./images/Screenshot 2026-03-30 224254.png" alt="">
-              </div>
-            </div>
-          </div>
-          <div class="p-4">
-            <h3 class="font-bold text-gray-800 mb-1">Nội thất Dekor</h3>
-            <p class="text-green-600 font-bold text-base mb-3">1.190.000 VNĐ</p>
-            <div class="flex gap-2">
-              <a href="https://themes.sapo.vn/demo/furniture-03-dekor" class="btn-primary">Xem thử</a>
-              <a href="https://themes.sapo.vn/demo/furniture-03-dekor" class="btn-outline">Chi tiết</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="card bg-white rounded-xl shadow-sm border border-green-50 overflow-hidden">
-          <div class="card-img-wrap">
-            <div class="img-placeholder w-full h-48 flex items-center justify-center">
-              <div class="text-center">
-                <img class="img-box" src="./images/Screenshot 2026-03-30 224800.png" alt="">
-              </div>
-            </div>
-          </div>
-          <div class="p-4">
-            <h3 class="font-bold text-gray-800 mb-1">Căn hộ Mendover </h3>
-            <p class="text-green-600 font-bold text-base mb-3">2.190.000 VNĐ</p>
-            <div class="flex gap-2">
-              <a href="https://themes.sapo.vn/demo/mendover-theme" class="btn-primary">Xem thử</a>
-              <a href="https://themes.sapo.vn/demo/mendover-theme" class="btn-outline">Chi tiết</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="card bg-white rounded-xl shadow-sm border border-green-50 overflow-hidden">
-          <div class="card-img-wrap">
-            <div class="img-placeholder w-full h-48 flex items-center justify-center">
-              <div class="text-center">
-                <img class="img-box" src="./images/Screenshot 2026-03-30 225039.png" alt="">
-              </div>
-            </div>
-          </div>
-          <div class="p-4">
-            <h3 class="font-bold text-gray-800 mb-1">Beta Shop</h3>
-            <p class="text-green-600 font-bold text-base mb-3">3.190.000 VNĐ</p>
-            <div class="flex gap-2">
-              <a href="https://themes.sapo.vn/demo/betashop-theme" class="btn-primary">Xem thử</a>
-              <a href="https://themes.sapo.vn/demo/betashop-theme" class="btn-outline">Chi tiết</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="card bg-white rounded-xl shadow-sm border border-green-50 overflow-hidden">
-          <div class="card-img-wrap">
-            <div class="img-placeholder w-full h-48 flex items-center justify-center">
-              <div class="text-center">
-                <img class="img-box" src="./images/accent-shop.png" alt="">
-              </div>
-            </div>
-          </div>
-          <div class="p-4">
-            <h3 class="font-bold text-gray-800 mb-1">Accent Shop</h3>
-            <p class="text-green-600 font-bold text-base mb-3">3.190.000 VNĐ</p>
-            <div class="flex gap-2">
-              <a href="https://themes.sapo.vn/demo/electronic-04-accent" class="btn-primary">Xem thử</a>
-              <a href="https://themes.sapo.vn/demo/electronic-04-accent" class="btn-outline">Chi tiết</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="card bg-white rounded-xl shadow-sm border border-green-50 overflow-hidden">
-          <div class="card-img-wrap">
-            <div class="img-placeholder w-full h-48 flex items-center justify-center">
-              <div class="text-center">
-                <img class="img-box" src="./images/feane-food.png" alt="">
-              </div>
-            </div>
-          </div>
-          <div class="p-4">
-            <h3 class="font-bold text-gray-800 mb-1">Đồ ăn nhanh Feane</h3>
-            <p class="text-green-600 font-bold text-base mb-3">4.490.000 VNĐ</p>
-            <div class="flex gap-2">
-              <a href="https://themewagon.github.io/feane/" class="btn-primary">Xem thử</a>
-              <a href="https://themewagon.github.io/feane/" class="btn-outline">Chi tiết</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="card bg-white rounded-xl shadow-sm border border-green-50 overflow-hidden">
-          <div class="card-img-wrap">
-            <div class="img-placeholder w-full h-48 flex items-center justify-center">
-              <div class="text-center">
-                <img class="img-box" src="./images/noi-that-furni.png" alt="">
-              </div>
-            </div>
-          </div>
-          <div class="p-4">
-            <h3 class="font-bold text-gray-800 mb-1">Nội thất Furni</h3>
-            <p class="text-green-600 font-bold text-base mb-3">3.490.000 VNĐ</p>
-            <div class="flex gap-2">
-              <a href="https://themewagon.github.io/furni/" class="btn-primary">Xem thử</a>
-              <a href="https://themewagon.github.io/furni/" class="btn-outline">Chi tiết</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="card bg-white rounded-xl shadow-sm border border-green-50 overflow-hidden">
-          <div class="card-img-wrap">
-            <div class="img-placeholder w-full h-48 flex items-center justify-center">
-              <div class="text-center">
-                <img class="img-box" src="./images/noi-that-furnish.png" alt="">
-              </div>
-            </div>
-          </div>
-          <div class="p-4">
-            <h3 class="font-bold text-gray-800 mb-1">Nội thất Furnish</h3>
-            <p class="text-green-600 font-bold text-base mb-3">2.190.000 VNĐ</p>
-            <div class="flex gap-2">
-              <a href="https://themewagon.github.io/furnish/" class="btn-primary">Xem thử</a>
-              <a href="https://themewagon.github.io/furnish/" class="btn-outline">Chi tiết</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="card bg-white rounded-xl shadow-sm border border-green-50 overflow-hidden">
-          <div class="card-img-wrap">
-            <div class="img-placeholder w-full h-48 flex items-center justify-center">
-              <div class="text-center">
-                <img class="img-box" src="./images/food-mart.png" alt="">
-              </div>
-            </div>
-          </div>
-          <div class="p-4">
-            <h3 class="font-bold text-gray-800 mb-1">Food Mart</h3>
-            <p class="text-green-600 font-bold text-base mb-3">5.190.000 VNĐ</p>
-            <div class="flex gap-2">
-              <a href="https://themewagon.github.io/FoodMart/" class="btn-primary">Xem thử</a>
-              <a href="https://themewagon.github.io/FoodMart/" class="btn-outline">Chi tiết</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="card bg-white rounded-xl shadow-sm border border-green-50 overflow-hidden">
-          <div class="card-img-wrap">
-            <div class="img-placeholder w-full h-48 flex items-center justify-center">
-              <div class="text-center">
-                <img class="img-box" src="./images/cozastore.png" alt="">
-              </div>
-            </div>
-          </div>
-          <div class="p-4">
-            <h3 class="font-bold text-gray-800 mb-1">Coza store</h3>
-            <p class="text-green-600 font-bold text-base mb-3">4.490.000 VNĐ</p>
-            <div class="flex gap-2">
-              <a href="https://themewagon.github.io/cozastore/" class="btn-primary">Xem thử</a>
-              <a href="https://themewagon.github.io/cozastore/" class="btn-outline">Chi tiết</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="card bg-white rounded-xl shadow-sm border border-green-50 overflow-hidden">
-          <div class="card-img-wrap">
-            <div class="img-placeholder w-full h-48 flex items-center justify-center">
-              <div class="text-center">
-                <img class="img-box" src="./images/home-haver.png" alt="">
-              </div>
-            </div>
-          </div>
-          <div class="p-4">
-            <h3 class="font-bold text-gray-800 mb-1">Home Haver</h3>
-            <p class="text-green-600 font-bold text-base mb-3">5.490.000 VNĐ</p>
-            <div class="flex gap-2">
-              <a href="https://themes.haravan.com/pages/demo?id=home-haven.myharavan.com&pro=home-haven" class="btn-primary">Xem thử</a>
-              <a href="https://themes.haravan.com/pages/demo?id=home-haven.myharavan.com&pro=home-haven" class="btn-outline">Chi tiết</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="card bg-white rounded-xl shadow-sm border border-green-50 overflow-hidden">
-          <div class="card-img-wrap">
-            <div class="img-placeholder w-full h-48 flex items-center justify-center">
-              <div class="text-center">
-                <img class="img-box" src="./images/home-haver.png" alt="">
-              </div>
-            </div>
-          </div>
-          <div class="p-4">
-            <h3 class="font-bold text-gray-800 mb-1">Modern Furniture</h3>
-            <p class="text-green-600 font-bold text-base mb-3">3.190.000 VNĐ</p>
-            <div class="flex gap-2">
-              <a href="https://themes.haravan.com/pages/demo?id=home-haven.myharavan.com&pro=home-haven" class="btn-primary">Xem thử</a>
-              <a href="https://themes.haravan.com/pages/demo?id=home-haven.myharavan.com&pro=home-haven" class="btn-outline">Chi tiết</a>
-            </div>
-          </div>
-        </div>
-
+        <!-- Cards are rendered by JS -->
       </div>
-      <!-- End grid -->
+
+      <!-- Empty state -->
+      <div class="empty-state" id="emptyState">
+        <svg width="56" height="56" fill="none" stroke="#16a34a" stroke-width="1.5" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+          <path d="M8 11h6M11 8v6"/>
+        </svg>
+        <p class="text-lg font-semibold text-gray-400">Không có mẫu nào trong khoảng giá này</p>
+        <p class="text-sm mt-1">Thử chọn khoảng giá khác nhé!</p>
+      </div>
 
       <!-- Load more -->
       <div class="flex justify-center mt-10">
         <button class="btn-outline px-10 py-3 text-base">Xem thêm mẫu</button>
       </div>
-
     </div>
   </div>
 
   <script>
-    function setSort(btn) {
+    // ===== DATA =====
+    const products = [
+      { id: 1, name: 'Nội thất Dekor',      price: 1190000, img: './images/Screenshot 2026-03-30 224254.png', link: 'https://themes.sapo.vn/demo/furniture-03-dekor' },
+      { id: 2, name: 'Căn hộ Mendover',     price: 2190000, img: './images/Screenshot 2026-03-30 224800.png', link: 'https://themes.sapo.vn/demo/mendover-theme' },
+      { id: 3, name: 'Beta Shop',            price: 3190000, img: './images/Screenshot 2026-03-30 225039.png', link: 'https://themes.sapo.vn/demo/betashop-theme' },
+      { id: 4, name: 'Accent Shop',          price: 3190000, img: './images/accent-shop.png',                  link: 'https://themes.sapo.vn/demo/electronic-04-accent' },
+      { id: 5, name: 'Đồ ăn nhanh Feane',   price: 4490000, img: './images/feane-food.png',                   link: 'https://themewagon.github.io/feane/' },
+      { id: 6, name: 'Nội thất Furni',       price: 3490000, img: './images/noi-that-furni.png',               link: 'https://themewagon.github.io/furni/' },
+      { id: 7, name: 'Nội thất Furnish',     price: 2190000, img: './images/noi-that-furnish.png',             link: 'https://themewagon.github.io/furnish/' },
+      { id: 8, name: 'Food Mart',            price: 5190000, img: './images/food-mart.png',                    link: 'https://themewagon.github.io/FoodMart/' },
+      { id: 9, name: 'Coza Store',           price: 4490000, img: './images/cozastore.png',                    link: 'https://themewagon.github.io/cozastore/' },
+      { id: 10, name: 'Home Haver',          price: 5490000, img: './images/home-haver.png',                   link: 'https://themes.haravan.com/pages/demo?id=home-haven.myharavan.com&pro=home-haven' },
+      { id: 11, name: 'Modern Furniture',    price: 3190000, img: './images/home-haver.png',                   link: 'https://themes.haravan.com/pages/demo?id=home-haven.myharavan.com&pro=home-haven' },
+    ];
+
+    const ranges = [
+      { key: 'all',                  min: 0,       max: Infinity },
+      { key: '0-1000000',            min: 0,       max: 1000000 },
+      { key: '1000000-2000000',      min: 1000000, max: 2000000 },
+      { key: '2000000-3000000',      min: 2000000, max: 3000000 },
+      { key: '3000000-5000000',      min: 3000000, max: 5000000 },
+      { key: '5000000-999999999',    min: 5000000, max: Infinity },
+    ];
+
+    let currentRange = 'all';
+    let currentSort  = 'popular';
+
+    // ===== INIT BADGES =====
+    function updateBadges() {
+      ranges.forEach(r => {
+        const count = r.key === 'all'
+          ? products.length
+          : products.filter(p => p.price >= r.min && p.price <= r.max).length;
+        const el = document.getElementById('badge-' + r.key);
+        if (el) el.textContent = count;
+      });
+    }
+
+    // ===== FILTER + SORT =====
+    function getFiltered() {
+      const range = ranges.find(r => r.key === currentRange);
+      let list = products.filter(p => p.price >= range.min && p.price <= range.max);
+      if (currentSort === 'newest') {
+        list = [...list].reverse();
+      }
+      return list;
+    }
+
+    // ===== RENDER CARDS =====
+    function renderCards() {
+      const grid = document.getElementById('cardGrid');
+      const empty = document.getElementById('emptyState');
+      const filtered = getFiltered();
+
+      document.getElementById('countNumber').textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.style.display = 'block';
+        return;
+      }
+      empty.style.display = 'none';
+
+      grid.innerHTML = filtered.map((p, i) => `
+        <div class="card bg-white rounded-xl shadow-sm border border-green-50 overflow-hidden" style="animation-delay:${i * 0.05}s">
+          <div class="card-img-wrap">
+            <div class="img-placeholder w-full" style="height:200px">
+              <img src="${p.img}" alt="${p.name}" style="width:100%;height:200px;object-fit:cover;display:block" onerror="this.style.display='none'">
+            </div>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-gray-800 mb-1">${p.name}</h3>
+            <p class="text-green-600 font-bold text-base mb-3">${p.price.toLocaleString('vi-VN')} VNĐ</p>
+            <div class="flex gap-2">
+              <a href="${p.link}" target="_blank" class="btn-primary">Xem thử</a>
+              <a href="${p.link}" target="_blank" class="btn-outline">Chi tiết</a>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ===== SELECT FILTER =====
+    function selectFilter(el, rangeKey) {
+      // Update radio
+      document.querySelectorAll('.price-radio-item').forEach(item => item.classList.remove('selected'));
+      el.classList.add('selected');
+      el.querySelector('input[type="radio"]').checked = true;
+
+      currentRange = rangeKey;
+      renderCards();
+    }
+
+    // ===== SORT =====
+    function setSort(btn, sortKey) {
       document.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
+      currentSort = sortKey;
+      renderCards();
     }
+
+    // ===== BOOTSTRAP =====
+    updateBadges();
+    renderCards();
   </script>
 
 </body>
-
 </html>
