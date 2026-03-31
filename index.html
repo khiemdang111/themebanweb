@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Danh sách mẫu website bán hàng miễn phí</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <style>
+    * {
+      font-family: 'Be Vietnam Pro', sans-serif;
+    }
+
+    body {
+      background: #f8fdf9;
+    }
+
+    .hero-bg {
+      background: linear-gradient(135deg, #e6f9f0 0%, #f0fdf4 60%, #e0f7e9 100%);
+    }
+
+    .card {
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(22, 163, 74, 0.13);
+    }
+
+    .card-img-wrap {
+      overflow: hidden;
+      border-radius: 10px 10px 0 0;
+    }
+
+    .card-img-wrap img {
+      transition: transform 0.35s ease;
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .card:hover .card-img-wrap img {
+      transform: scale(1.05);
+    }
+
+    .btn-primary {
+      background: #16a34a;
+      color: #fff;
+      border-radius: 999px;
+      padding: 9px 22px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background 0.18s, transform 0.15s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: #15803d;
+      transform: scale(1.04);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #16a34a;
+      border: 1.5px solid #16a34a;
+      border-radius: 999px;
+      padding: 9px 22px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background 0.18s, color 0.18s, transform 0.15s;
+      cursor: pointer;
+    }
+
+    .btn-outline:hover {
+      background: #f0fdf4;
+      transform: scale(1.04);
+    }
+
+    .sort-btn {
+      padding: 7px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s;
+      border: 1.5px solid #16a34a;
+    }
+
+    .sort-btn.active {
+      background: #16a34a;
+      color: #fff;
+    }
+
+    .sort-btn:not(.active) {
+      background: #fff;
+      color: #16a34a;
+    }
+
+    .sort-btn:hover:not(.active) {
+      background: #f0fdf4;
+    }
+
+    .radio-item input[type="radio"] {
+      accent-color: #16a34a;
+    }
+
+    .radio-item label {
+      cursor: pointer;
+      transition: color 0.15s;
+    }
+
+    .radio-item:hover label {
+      color: #16a34a;
+    }
+
+    .divider {
+      border-color: #d1fae5;
+    }
+
+    /* Skeleton shimmer for placeholder images */
+    .img-placeholder {
+      background: linear-gradient(90deg, #e2f5ea 25%, #c9eedd 50%, #e2f5ea 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+    }
+
+    @keyframes shimmer {
+      0% {
+        background-position: 200% 0;
+      }
+
+      100% {
+        background-position: -200% 0;
+      }
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #f0fdf4;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #86efac;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HERO -->
+  <section class="hero-bg py-14 text-center px-4">
+    <h1 class="text-3xl md:text-4xl font-extrabold text-green-800 mb-3 tracking-tight">
+      Danh sách mẫu website
+    </h1>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <div class="max-w-7xl mx-auto px-4 py-10 flex flex-col md:flex-row gap-8">
+
+    <!-- SIDEBAR -->
+    <aside class="w-full md:w-56 shrink-0">
+      <div class="flex items-center gap-2 mb-4">
+        <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <span class="font-bold text-gray-800 text-base">Giá chỉ từ</span>
+      </div>
+      <div class="flex flex-col gap-2">
+        <label class="radio-item flex items-center gap-2 text-sm text-gray-700">
+          <input type="radio" name="cat" value="all" checked class="mt-0.5" /> Tất cả
+        </label>
+        <label class="radio-item flex items-center gap-2 text-sm text-gray-700">
+          <input type="radio" name="cat" value="fashion" class="mt-0.5" /> Hơn 1 triệu
+        </label>
+        <label class="radio-item flex items-center gap-2 text-sm text-gray-700">
+          <input type="radio" name="cat" value="beauty" class="mt-0.5" /> Từ 1 đến 2 triệu
+        </label>
+        <label class="radio-item flex items-center gap-2 text-sm text-gray-700">
+          <input type="radio" name="cat" value="food" class="mt-0.5" /> Từ 2 đến 3 triệu
+        </label>
+        <label class="radio-item flex items-center gap-2 text-sm text-gray-700">
+          <input type="radio" name="cat" value="home" class="mt-0.5" /> Từ 3 đến 5 triệu
+        </label>
+        <label class="radio-item flex items-center gap-2 text-sm text-gray-700">
+          <input type="radio" name="cat" value="interior" class="mt-0.5" /> Trên 5 triệu
+        </label>
+      </div>
+    </aside>
+
+    <!-- RIGHT SIDE -->
+    <div class="flex-1">
+      <!-- Sort bar -->
+      <div class="flex items-center justify-end gap-3 mb-6">
+        <span class="text-sm text-gray-500 font-medium">Sắp xếp theo:</span>
+        <button class="sort-btn active" onclick="setSort(this)">Được mua nhiều</button>
+        <button class="sort-btn" onclick="setSort(this)">Mới nhất</button>
+      </div>
+
+      <hr class="divider mb-6" />
+
+      <!-- Card grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="cardGrid">
+
+        <!-- Card 1 -->
+        <div class="card bg-white rounded-xl shadow-sm border border-green-50 overflow-hidden">
+          <div class="card-img-wrap">
+            <div class="img-placeholder w-full h-48 flex items-center justify-center">
+              <div class="text-center">
+                <img class="img-box" src="./images/Screenshot 2026-03-30 224254.png" alt="">
+              </div>
+            </div>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-gray-800 mb-1">Nội thất Dekor</h3>
+            <p class="text-green-600 font-bold text-base mb-3">1.190.000 VNĐ</p>
+            <div class="flex gap-2">
+              <a href="https://themes.sapo.vn/demo/furniture-03-dekor" class="btn-primary">Xem thử</a>
+              <a href="https://themes.sapo.vn/demo/furniture-03-dekor" class="btn-outline">Chi tiết</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card bg-white rounded-xl shadow-sm border border-green-50 overflow-hidden">
+          <div class="card-img-wrap">
+            <div class="img-placeholder w-full h-48 flex items-center justify-center">
+              <div class="text-center">
+                <img class="img-box" src="./images/Screenshot 2026-03-30 224800.png" alt="">
+              </div>
+            </div>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-gray-800 mb-1">Căn hộ Mendover </h3>
+            <p class="text-green-600 font-bold text-base mb-3">2.190.000 VNĐ</p>
+            <div class="flex gap-2">
+              <a href="https://themes.sapo.vn/demo/mendover-theme" class="btn-primary">Xem thử</a>
+              <a href="https://themes.sapo.vn/demo/mendover-theme" class="btn-outline">Chi tiết</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card bg-white rounded-xl shadow-sm border border-green-50 overflow-hidden">
+          <div class="card-img-wrap">
+            <div class="img-placeholder w-full h-48 flex items-center justify-center">
+              <div class="text-center">
+                <img class="img-box" src="./images/Screenshot 2026-03-30 225039.png" alt="">
+              </div>
+            </div>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-gray-800 mb-1">Beta Shop</h3>
+            <p class="text-green-600 font-bold text-base mb-3">3.190.000 VNĐ</p>
+            <div class="flex gap-2">
+              <a href="https://themes.sapo.vn/demo/betashop-theme" class="btn-primary">Xem thử</a>
+              <a href="https://themes.sapo.vn/demo/betashop-theme" class="btn-outline">Chi tiết</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card bg-white rounded-xl shadow-sm border border-green-50 overflow-hidden">
+          <div class="card-img-wrap">
+            <div class="img-placeholder w-full h-48 flex items-center justify-center">
+              <div class="text-center">
+                <img class="img-box" src="./images/accent-shop.png" alt="">
+              </div>
+            </div>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-gray-800 mb-1">Accent Shop</h3>
+            <p class="text-green-600 font-bold text-base mb-3">3.190.000 VNĐ</p>
+            <div class="flex gap-2">
+              <a href="https://themes.sapo.vn/demo/electronic-04-accent" class="btn-primary">Xem thử</a>
+              <a href="https://themes.sapo.vn/demo/electronic-04-accent" class="btn-outline">Chi tiết</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card bg-white rounded-xl shadow-sm border border-green-50 overflow-hidden">
+          <div class="card-img-wrap">
+            <div class="img-placeholder w-full h-48 flex items-center justify-center">
+              <div class="text-center">
+                <img class="img-box" src="./images/feane-food.png" alt="">
+              </div>
+            </div>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-gray-800 mb-1">Đồ ăn nhanh Feane</h3>
+            <p class="text-green-600 font-bold text-base mb-3">4.490.000 VNĐ</p>
+            <div class="flex gap-2">
+              <a href="https://themewagon.github.io/feane/" class="btn-primary">Xem thử</a>
+              <a href="https://themewagon.github.io/feane/" class="btn-outline">Chi tiết</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card bg-white rounded-xl shadow-sm border border-green-50 overflow-hidden">
+          <div class="card-img-wrap">
+            <div class="img-placeholder w-full h-48 flex items-center justify-center">
+              <div class="text-center">
+                <img class="img-box" src="./images/noi-that-furni.png" alt="">
+              </div>
+            </div>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-gray-800 mb-1">Nội thất Furni</h3>
+            <p class="text-green-600 font-bold text-base mb-3">3.490.000 VNĐ</p>
+            <div class="flex gap-2">
+              <a href="https://themewagon.github.io/furni/" class="btn-primary">Xem thử</a>
+              <a href="https://themewagon.github.io/furni/" class="btn-outline">Chi tiết</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card bg-white rounded-xl shadow-sm border border-green-50 overflow-hidden">
+          <div class="card-img-wrap">
+            <div class="img-placeholder w-full h-48 flex items-center justify-center">
+              <div class="text-center">
+                <img class="img-box" src="./images/noi-that-furnish.png" alt="">
+              </div>
+            </div>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-gray-800 mb-1">Nội thất Furnish</h3>
+            <p class="text-green-600 font-bold text-base mb-3">2.190.000 VNĐ</p>
+            <div class="flex gap-2">
+              <a href="https://themewagon.github.io/furnish/" class="btn-primary">Xem thử</a>
+              <a href="https://themewagon.github.io/furnish/" class="btn-outline">Chi tiết</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card bg-white rounded-xl shadow-sm border border-green-50 overflow-hidden">
+          <div class="card-img-wrap">
+            <div class="img-placeholder w-full h-48 flex items-center justify-center">
+              <div class="text-center">
+                <img class="img-box" src="./images/food-mart.png" alt="">
+              </div>
+            </div>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-gray-800 mb-1">Food Mart</h3>
+            <p class="text-green-600 font-bold text-base mb-3">5.190.000 VNĐ</p>
+            <div class="flex gap-2">
+              <a href="https://themewagon.github.io/FoodMart/" class="btn-primary">Xem thử</a>
+              <a href="https://themewagon.github.io/FoodMart/" class="btn-outline">Chi tiết</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card bg-white rounded-xl shadow-sm border border-green-50 overflow-hidden">
+          <div class="card-img-wrap">
+            <div class="img-placeholder w-full h-48 flex items-center justify-center">
+              <div class="text-center">
+                <img class="img-box" src="./images/cozastore.png" alt="">
+              </div>
+            </div>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-gray-800 mb-1">Coza store</h3>
+            <p class="text-green-600 font-bold text-base mb-3">4.490.000 VNĐ</p>
+            <div class="flex gap-2">
+              <a href="https://themewagon.github.io/cozastore/" class="btn-primary">Xem thử</a>
+              <a href="https://themewagon.github.io/cozastore/" class="btn-outline">Chi tiết</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card bg-white rounded-xl shadow-sm border border-green-50 overflow-hidden">
+          <div class="card-img-wrap">
+            <div class="img-placeholder w-full h-48 flex items-center justify-center">
+              <div class="text-center">
+                <img class="img-box" src="./images/home-haver.png" alt="">
+              </div>
+            </div>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-gray-800 mb-1">Home Haver</h3>
+            <p class="text-green-600 font-bold text-base mb-3">5.490.000 VNĐ</p>
+            <div class="flex gap-2">
+              <a href="https://themes.haravan.com/pages/demo?id=home-haven.myharavan.com&pro=home-haven" class="btn-primary">Xem thử</a>
+              <a href="https://themes.haravan.com/pages/demo?id=home-haven.myharavan.com&pro=home-haven" class="btn-outline">Chi tiết</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card bg-white rounded-xl shadow-sm border border-green-50 overflow-hidden">
+          <div class="card-img-wrap">
+            <div class="img-placeholder w-full h-48 flex items-center justify-center">
+              <div class="text-center">
+                <img class="img-box" src="./images/home-haver.png" alt="">
+              </div>
+            </div>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-gray-800 mb-1">Modern Furniture</h3>
+            <p class="text-green-600 font-bold text-base mb-3">3.190.000 VNĐ</p>
+            <div class="flex gap-2">
+              <a href="https://themes.haravan.com/pages/demo?id=home-haven.myharavan.com&pro=home-haven" class="btn-primary">Xem thử</a>
+              <a href="https://themes.haravan.com/pages/demo?id=home-haven.myharavan.com&pro=home-haven" class="btn-outline">Chi tiết</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <!-- End grid -->
+
+      <!-- Load more -->
+      <div class="flex justify-center mt-10">
+        <button class="btn-outline px-10 py-3 text-base">Xem thêm mẫu</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function setSort(btn) {
+      document.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+  </script>
+
+</body>
+
+</html>
